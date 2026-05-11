@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header th:fragment="header" class="app-header">
+    <a th:href="@{/bulletins}" class="brand">SGE</a>
+    <nav class="nav">
+        <a th:href="@{/bulletins}">Bulletins</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/notes/form}" class="admin-link">Ajouter une note</a>
+    </nav>
+    <div class="user-zone">
+        <span sec:authorize="isAuthenticated()" th:text="${#authentication.name}">username</span>
+    </div>
+</header>
+</body>
+</html>

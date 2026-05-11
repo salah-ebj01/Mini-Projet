@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<footer th:fragment="footer" class="app-footer">
+    <p>Ce bulletin est genere automatiquement par le Systeme de Gestion des Etudiants (SGE).</p>
+    <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+        <button type="submit">Deconnexion</button>
+    </form>
+</footer>
+</body>
+</html>

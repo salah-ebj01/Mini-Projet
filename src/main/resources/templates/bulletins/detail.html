@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulletin de notes</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="page bulletin">
+    <section class="bulletin-head">
+        <h1>Bulletin de notes</h1>
+        <p>Année Universitaire <span th:text="${anneeUniversitaire}">2025 - 2026</span></p>
+        <dl>
+            <div>
+                <dt>Etudiant</dt>
+                <dd th:text="${bulletin.etudiant.nom + ' ' + bulletin.etudiant.prenom}">BEN MOHAMED Aymen</dd>
+            </div>
+            <div>
+                <dt>Groupe</dt>
+                <dd th:text="${bulletin.etudiant.groupe}">DSI2</dd>
+            </div>
+            <div>
+                <dt>Filiere</dt>
+                <dd th:text="${bulletin.etudiant.filiere != null ? bulletin.etudiant.filiere.nom : '-'}">DSI - Licence</dd>
+            </div>
+        </dl>
+    </section>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Module</th>
+                <th>Coefficient</th>
+                <th>Note</th>
+                <th>Somme</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="note : ${bulletin.notes}">
+                <td th:text="${note.module != null ? note.module.nom : '-'}">Algorithmique</td>
+                <td th:text="${note.module != null ? #numbers.formatDecimal(note.module.coefficient, 1, 2) : '0.00'}">3.00</td>
+                <td th:text="${#numbers.formatDecimal(note.valeur, 1, 2)}">15.50</td>
+                <td th:text="${note.module != null ? #numbers.formatDecimal(note.valeur * note.module.coefficient, 1, 2) : '0.00'}">46.50</td>
+            </tr>
+            <tr class="total-row">
+                <td>Total</td>
+                <td th:text="${#numbers.formatDecimal(bulletin.totalCoefficients, 1, 2)}">12.00</td>
+                <td></td>
+                <td th:text="${#numbers.formatDecimal(bulletin.totalPondere, 1, 2)}">174.50</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <section class="summary">
+        <div>
+            <span>Moyenne Generale</span>
+            <strong th:text="${#numbers.formatDecimal(bulletin.moyenneGenerale, 1, 2)}">14.54</strong>
+        </div>
+        <div>
+            <span>Mention</span>
+            <strong th:text="${bulletin.mention}">Tres bien</strong>
+        </div>
+        <div>
+            <span>Resultat</span>
+            <strong th:text="${bulletin.admis ? 'ADMIS' : 'AJOURNE'}">ADMIS</strong>
+        </div>
+    </section>
+
+    <a th:href="@{/bulletins}" class="button secondary">Retour</a>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
